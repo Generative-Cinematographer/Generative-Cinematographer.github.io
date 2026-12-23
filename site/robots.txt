@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://generative-cinematographer.github.io/sitemap.xml

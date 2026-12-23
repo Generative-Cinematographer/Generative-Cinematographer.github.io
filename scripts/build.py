@@ -13,6 +13,18 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 SRC = ROOT / "src"
+META_START = "<!-- paper-site-search-indexing:start -->"
+META_END = "<!-- paper-site-search-indexing:end -->"
+# Search, citation and agent metadata must be absolute URLs; only these targets are allowed.
+META_URL_PREFIXES = (
+    "https://generative-cinematographer.github.io/",
+    "https://arxiv.org/",
+    "https://doi.org/10.48550/",
+    "https://schema.org",
+    "https://www.jhu.edu/",
+    "https://github.com/vanillaer/GenCine",
+)
+ROOT_FILES = ("robots.txt", "sitemap.xml", "llms.txt", "citation.bib")
 
 
 def require(condition, message):
@@ -39,6 +51,10 @@ class PageAssets(HTMLParser):
         self.nav_paper = []
         self.nav_code = []
         self.meta = {}
+
+    @staticmethod
+    def author_links(page):
+        return re.findall(r'<a class="author-link" href="(https://[^"]+)"', page)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -77,9 +93,10 @@ def render():
     data = json.loads((SRC / "gallery-data.json").read_text())
     template = (SRC / "page.html").read_text()
     script = (SRC / "app.js").read_text()
-    for marker in ("__DATA__", "__JS__", "__CSP__"):
+    meta = (SRC / "meta-head.html").read_text().strip()
+    for marker in ("__META__", "__DATA__", "__JS__", "__CSP__"):
         require(template.count(marker) == 1, f"Expected one {marker} placeholder")
-    page = template.replace(
+    page = template.replace("__META__", meta).replace(
         "__DATA__", json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
     ).replace("__JS__", script)
     for name in ("framework", "correspondence"):
@@ -98,10 +115,30 @@ def render():
     )
     page = page.replace("__CSP__", html.escape(policy, quote=True))
     require(not re.search(r"__(?:META|DATA|METRICS|JS|CSP)__", page), "Unfilled template")
+    # The metadata block is checked on its own; the rest of the page keeps the strict checks.
+    require(page.count(META_START) == 1 and page.count(META_END) == 1,
+            "Expected one search-metadata block from src/meta-head.html")
+    head, rest = page.split(META_START)
+    block, tail = rest.split(META_END)
+    body = head + tail
+    require('content="index, follow" name="robots"' in block and "noindex" not in page,
+            "The public page must be indexable")
+    require(block.count('type="application/ld+json"') == 1, "Expected one JSON-LD record")
+    json.loads(block.split('type="application/ld+json">')[1].split("</script>")[0])
+    for value in re.findall(r'(?:href|content)="([^"]*)"', block):
+        if re.match(r"[a-z]+://", value):
+            require(value.startswith(META_URL_PREFIXES), f"Unexpected metadata URL: {value}")
+        elif value.startswith(("citation.bib", "llms.txt")):
+            local_asset(value)
+    for url in re.findall(r'https?://[^"\s,\]]+', block):
+        require(url.startswith(META_URL_PREFIXES + tuple(PageAssets.author_links(body))),
+                f"Unexpected metadata URL: {url}")
+    for name in ROOT_FILES:
+        require((SITE / name).is_file(), f"Missing site/{name}")
     parsed = PageAssets()
-    parsed.feed(page)
+    parsed.feed(body)
     # Allow author homepages, the arXiv paper, and the code repository as outbound links.
-    scanned = page
+    scanned = body
     for href in parsed.external_links:
         scanned = scanned.replace(f'href="{href}"', "")
     require(not re.search(r"https?://|s3://|/Users/|/home/|gh[pousr]_", scanned),

@@ -1,0 +1,72 @@
+{
+  "site_url": "https://generative-cinematographer.github.io/",
+  "title": "Generative Cinematographer: Composing Camera and Object Motion in 3D",
+  "short_name": "Generative Cinematographer (GenCine)",
+  "description": "GenCine lifts a single image into an editable 3D scene where camera paths and object motion are authored together, then guides a video diffusion model.",
+  "abstract": "Current controllable video generation systems often rely on 2D motion trajectories or sparse drag signals for object motion. These controls are ambiguous because the same 2D trajectory can correspond to different 3D motions, especially when the camera and objects move simultaneously. We present Generative Cinematographer (GenCine), a system that lifts a single image into an editable 3D scene scaffold where artists jointly author camera and foreground motion. Artists specify a camera path and move selected foreground regions using local 3D motion handles. Several handles can move different parts of a subject independently, providing a piecewise-rigid approximation to non-rigid motion without a physics simulator or category-specific prior. To communicate these controls to a pretrained video model, we project them into guidance maps. These maps record where the controlled regions appear in each frame, assign each handle a fixed color across frames and encode the current 3D positions of its controlled points in the same world coordinate system as the background. This lets us describe object motion relative to the scene even as the camera moves. For training, we recover controls from the motion observed in real videos and use ground-truth geometry and trajectories from synthetic videos. We train a lightweight guidance branch and LoRA adapters on a pretrained Wan model to follow these controls. Our experiments show consistent camera-relative motion, improved geometric consistency under viewpoint changes, and strong controllability across diverse real-world scenes.",
+  "authors": [
+    {"name": "Jiahan Zhang", "url": "https://vanillaer.github.io/", "affiliations": ["Johns Hopkins University"]},
+    {"name": "Chaohao Yang", "url": "https://louiscroix.github.io/", "affiliations": ["Johns Hopkins University"]},
+    {"name": "Namitha Guruprasad", "url": "https://nam1410.github.io/", "affiliations": ["Johns Hopkins University"]},
+    {"name": "Vivekjyoti Banerjee", "url": "https://github.com/vivekjyotibanerjee", "affiliations": ["Johns Hopkins University"]},
+    {"name": "Trong-Tung Nguyen", "url": "https://nttung1110.github.io/", "affiliations": ["Johns Hopkins University"]},
+    {"name": "Alan Yuille", "url": "https://www.cs.jhu.edu/~ayuille/", "affiliations": ["Johns Hopkins University"]},
+    {"name": "Anand Bhattad", "url": "https://anandbhattad.github.io/", "affiliations": ["Johns Hopkins University"]}
+  ],
+  "affiliation_urls": {"Johns Hopkins University": "https://www.jhu.edu/"},
+  "date": "2026-10-01",
+  "arxiv_id": "2610.02180",
+  "primary_class": "cs.CV",
+  "doi": "10.48550/arXiv.2610.02180",
+  "venue": null,
+  "pdf_local": "",
+  "image": {
+    "path": "assets/overview-poster.jpg",
+    "width": 1280,
+    "height": 720,
+    "alt": "Generative Cinematographer: composing camera and object motion in 3D"
+  },
+  "video": null,
+  "code_url": "https://github.com/vanillaer/GenCine",
+  "code_status": "",
+  "keywords": [
+    "controllable video generation",
+    "camera control",
+    "object motion control",
+    "joint camera and object motion",
+    "3D motion authoring",
+    "image-to-video",
+    "video diffusion model",
+    "world-space correspondence maps",
+    "XYZ maps",
+    "local 3D motion handles",
+    "piecewise-rigid motion",
+    "single-image 3D lifting",
+    "Wan",
+    "LoRA",
+    "Blender",
+    "virtual cinematography"
+  ],
+  "problem": "Controllable video generation usually specifies object motion with 2D trajectories or sparse drags. These are ambiguous: the same 2D trajectory can correspond to different 3D motions, especially when the camera and objects move at the same time.",
+  "method": [
+    "Lift a single image into an editable 3D scene scaffold (a colored point cloud from estimated depth and a dynamic mask).",
+    "Artists author a camera path and move selected foreground regions with local 3D motion handles; several handles give a piecewise-rigid approximation to non-rigid motion without a physics simulator or category-specific prior.",
+    "Project the controls into guidance maps: background XYZ, foreground XYZ (world positions as RGB in the background's world frame) and a per-handle identity color fixed across frames.",
+    "Train a lightweight guidance branch and LoRA adapters on a pretrained Wan video model; training controls come from motion recovered in real videos and ground-truth geometry and trajectories from synthetic videos."
+  ],
+  "results": [
+    "Consistent camera-relative object motion.",
+    "Improved geometric consistency under viewpoint changes.",
+    "Strong controllability across diverse real-world scenes."
+  ],
+  "relevant_when": [
+    "joint control of camera and object motion in video generation;",
+    "resolving the ambiguity of 2D trajectory or drag controls with 3D motion;",
+    "image-to-video generation from authored 3D camera paths and object paths;",
+    "world-space (XYZ) correspondence maps as conditioning for a video diffusion model;",
+    "piecewise-rigid local 3D motion handles for non-rigid subject motion;",
+    "3D scene authoring tools (for example Blender) as an interface for generative video."
+  ],
+  "not": "It is a video generation method, not a 3D or 4D reconstruction method; the 3D scene is a scaffold from single-view depth.",
+  "bibtex_key": "zhang2026generativecinematographer"
+}

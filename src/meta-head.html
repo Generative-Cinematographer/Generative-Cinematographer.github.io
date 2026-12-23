@@ -1,0 +1,48 @@
+<!-- paper-site-search-indexing:start -->
+<meta content="index, follow" name="robots"/>
+<meta content="GenCine lifts a single image into an editable 3D scene where camera paths and object motion are authored together, then guides a video diffusion model." name="description"/>
+<link href="https://generative-cinematographer.github.io/" rel="canonical"/>
+<meta content="controllable video generation, camera control, object motion control, joint camera and object motion, 3D motion authoring, image-to-video, video diffusion model, world-space correspondence maps, XYZ maps, local 3D motion handles, piecewise-rigid motion, single-image 3D lifting, Wan, LoRA, Blender, virtual cinematography" name="keywords"/>
+<meta content="Generative Cinematographer: Composing Camera and Object Motion in 3D" name="citation_title"/>
+<meta content="Jiahan Zhang" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Chaohao Yang" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Namitha Guruprasad" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Vivekjyoti Banerjee" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Trong-Tung Nguyen" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Alan Yuille" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Anand Bhattad" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="2026/10/01" name="citation_publication_date"/>
+<meta content="2026/10/01" name="citation_online_date"/>
+<meta content="2610.02180" name="citation_arxiv_id"/>
+<meta content="10.48550/arXiv.2610.02180" name="citation_doi"/>
+<meta content="arXiv" name="citation_publisher"/>
+<meta content="https://arxiv.org/abs/2610.02180" name="citation_abstract_html_url"/>
+<meta content="https://arxiv.org/pdf/2610.02180" name="citation_pdf_url"/>
+<meta content="en" name="citation_language"/>
+<meta content="controllable video generation; camera control; object motion control; joint camera and object motion; 3D motion authoring; image-to-video; video diffusion model; world-space correspondence maps; XYZ maps; local 3D motion handles; piecewise-rigid motion; single-image 3D lifting; Wan; LoRA; Blender; virtual cinematography" name="citation_keywords"/>
+<meta content="article" property="og:type"/>
+<meta content="Generative Cinematographer (GenCine)" property="og:site_name"/>
+<meta content="Generative Cinematographer: Composing Camera and Object Motion in 3D" property="og:title"/>
+<meta content="GenCine lifts a single image into an editable 3D scene where camera paths and object motion are authored together, then guides a video diffusion model." property="og:description"/>
+<meta content="https://generative-cinematographer.github.io/" property="og:url"/>
+<meta content="https://generative-cinematographer.github.io/assets/overview-poster.jpg" property="og:image"/>
+<meta content="1280" property="og:image:width"/>
+<meta content="720" property="og:image:height"/>
+<meta content="Generative Cinematographer: composing camera and object motion in 3D" property="og:image:alt"/>
+<meta content="2026-10-01" property="article:published_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Generative Cinematographer: Composing Camera and Object Motion in 3D" name="twitter:title"/>
+<meta content="GenCine lifts a single image into an editable 3D scene where camera paths and object motion are authored together, then guides a video diffusion model." name="twitter:description"/>
+<meta content="https://generative-cinematographer.github.io/assets/overview-poster.jpg" name="twitter:image"/>
+<link href="https://arxiv.org/abs/2610.02180" rel="alternate" title="arXiv record" type="text/html"/>
+<link href="citation.bib" rel="alternate" title="BibTeX" type="application/x-bibtex"/>
+<link href="llms.txt" rel="alternate" title="Summary for language-model agents" type="text/plain"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://generative-cinematographer.github.io/#paper","headline":"Generative Cinematographer: Composing Camera and Object Motion in 3D","name":"Generative Cinematographer: Composing Camera and Object Motion in 3D","alternateName":"Generative Cinematographer (GenCine)","abstract":"Current controllable video generation systems often rely on 2D motion trajectories or sparse drag signals for object motion. These controls are ambiguous because the same 2D trajectory can correspond to different 3D motions, especially when the camera and objects move simultaneously. We present Generative Cinematographer (GenCine), a system that lifts a single image into an editable 3D scene scaffold where artists jointly author camera and foreground motion. Artists specify a camera path and move selected foreground regions using local 3D motion handles. Several handles can move different parts of a subject independently, providing a piecewise-rigid approximation to non-rigid motion without a physics simulator or category-specific prior. To communicate these controls to a pretrained video model, we project them into guidance maps. These maps record where the controlled regions appear in each frame, assign each handle a fixed color across frames and encode the current 3D positions of its controlled points in the same world coordinate system as the background. This lets us describe object motion relative to the scene even as the camera moves. For training, we recover controls from the motion observed in real videos and use ground-truth geometry and trajectories from synthetic videos. We train a lightweight guidance branch and LoRA adapters on a pretrained Wan model to follow these controls. Our experiments show consistent camera-relative motion, improved geometric consistency under viewpoint changes, and strong controllability across diverse real-world scenes.","description":"GenCine lifts a single image into an editable 3D scene where camera paths and object motion are authored together, then guides a video diffusion model.","author":[{"@type":"Person","name":"Jiahan Zhang","url":"https://vanillaer.github.io/","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]},{"@type":"Person","name":"Chaohao Yang","url":"https://louiscroix.github.io/","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]},{"@type":"Person","name":"Namitha Guruprasad","url":"https://nam1410.github.io/","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]},{"@type":"Person","name":"Vivekjyoti Banerjee","url":"https://github.com/vivekjyotibanerjee","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]},{"@type":"Person","name":"Trong-Tung Nguyen","url":"https://nttung1110.github.io/","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]},{"@type":"Person","name":"Alan Yuille","url":"https://www.cs.jhu.edu/~ayuille/","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]},{"@type":"Person","name":"Anand Bhattad","url":"https://anandbhattad.github.io/","affiliation":[{"@type":"Organization","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]}],"datePublished":"2026-10-01","inLanguage":"en","url":"https://arxiv.org/abs/2610.02180","mainEntityOfPage":"https://generative-cinematographer.github.io/","keywords":["controllable video generation","camera control","object motion control","joint camera and object motion","3D motion authoring","image-to-video","video diffusion model","world-space correspondence maps","XYZ maps","local 3D motion handles","piecewise-rigid motion","single-image 3D lifting","Wan","LoRA","Blender","virtual cinematography"],"genre":"cs.CV","identifier":[{"@type":"PropertyValue","propertyID":"arXiv","value":"2610.02180"},{"@type":"PropertyValue","propertyID":"DOI","value":"10.48550/arXiv.2610.02180"}],"sameAs":["https://arxiv.org/abs/2610.02180","https://doi.org/10.48550/arXiv.2610.02180"],"publisher":{"@type":"Organization","name":"arXiv","url":"https://arxiv.org/"},"image":"https://generative-cinematographer.github.io/assets/overview-poster.jpg","encoding":[{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://arxiv.org/pdf/2610.02180"}],"isBasedOn":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vanillaer/GenCine"}},{"@type":"WebSite","@id":"https://generative-cinematographer.github.io/#website","url":"https://generative-cinematographer.github.io/","name":"Generative Cinematographer (GenCine)","description":"Project page for Generative Cinematographer: Composing Camera and Object Motion in 3D","inLanguage":"en","about":{"@id":"https://generative-cinematographer.github.io/#paper"}}]}</script>
+<!-- paper-site-search-indexing:end -->
