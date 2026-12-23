@@ -23,6 +23,12 @@ The page explains the method and includes interactive illustrations, authored 3D
 
 The metadata is generated from `src/paper.json`. When the paper facts change (title, authors, venue, abstract, links), update `src/paper.json` and regenerate `src/meta-head.html` and the root files together, then rebuild. `build.py --check` fails if the metadata block is missing, the page is `noindex`, the JSON-LD does not parse, a metadata URL points outside the allowed targets, or a root file is missing. Nothing visible on the page depends on these files.
 
+`site/b5eb6f6ca4fb64c04c841034ef9509ea.txt` is the [IndexNow](https://www.indexnow.org/) key file: it lets the site notify Bing and other IndexNow engines when the page changes. Keep it. After a content change is deployed, submit the URL again:
+
+```sh
+curl "https://api.indexnow.org/indexnow?url=https://generative-cinematographer.github.io/&key=b5eb6f6ca4fb64c04c841034ef9509ea"
+```
+
 ## Paper
 
 **Generative Cinematographer: Composing Camera and Object Motion in 3D.** Jiahan Zhang, Chaohao Yang, Namitha Guruprasad, Vivekjyoti Banerjee, Trong-Tung Nguyen, Alan Yuille, Anand Bhattad (Johns Hopkins University). [arXiv:2610.02180](https://arxiv.org/abs/2610.02180) · [Code](https://github.com/vanillaer/GenCine)
